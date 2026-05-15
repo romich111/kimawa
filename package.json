@@ -1,0 +1,19 @@
+{
+  "name": "kimawa-helper",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "deploy": "node deploy.js",
+    "dev": "node index.js"
+  },
+  "keywords": ["discord", "discord.js", "bot", "nitro", "shop"],
+  "author": "Kimawa Helper",
+  "license": "ISC",
+  "type": "commonjs",
+  "description": "A powerful Discord bot for Nitro shop management with admin commands and interactive product showcase",
+  "dependencies": {
+    "discord.js": "^14.26.4",
+    "dotenv": "^17.4.2"
+  }
+}

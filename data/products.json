@@ -1,0 +1,22 @@
+{
+  "products": [
+    {
+      "id": "nitro_1month",
+      "name": "1 Month Nitro Booster",
+      "duration": "1 Month",
+      "price": 3.5,
+      "currency": "€",
+      "stock": 50,
+      "description": "Discord Nitro Booster for 1 month - Boost your server with premium features!"
+    },
+    {
+      "id": "nitro_1year",
+      "name": "1 Year Nitro Booster",
+      "duration": "1 Year",
+      "price": 27,
+      "currency": "€",
+      "stock": 30,
+      "description": "Discord Nitro Booster for 1 year - Long-term premium server boosting!"
+    }
+  ]
+}
