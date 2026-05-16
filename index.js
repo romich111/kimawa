@@ -28,7 +28,7 @@ for (const file of eventFiles) {
   } else {
     client.on(event.name, (...args) => event.execute(...args));
   }
-  console.log(`✓ Event loaded: ${event.name}`);
+  console.log(`Event: ${event.name}`);
 }
 
 // Load commands
@@ -41,7 +41,7 @@ for (const file of commandFiles) {
   
   if (command.data && command.execute) {
     client.commands.set(command.data.name, command);
-    console.log(`✓ Command loaded: ${command.data.name}`);
+    console.log(`Command: ${command.data.name}`);
   }
 }
 
@@ -50,7 +50,7 @@ client.login(process.env.DISCORD_TOKEN);
 
 // Error handling
 process.on('unhandledRejection', error => {
-  console.error('Unhandled promise rejection:', error);
+  console.error('Error:', error);
 });
 
 module.exports = client;

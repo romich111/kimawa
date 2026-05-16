@@ -8,27 +8,42 @@ module.exports = {
   async execute(interaction) {
     const helpEmbed = new EmbedBuilder()
       .setColor(0x5865F2)
-      .setTitle('📖 Kimawa Helper - Commands')
-      .setDescription('Here are all available commands')
+      .setTitle('Commands')
+      .setDescription('Available commands for this server')
       .addFields(
         {
-          name: '🎤 /say <message>',
-          value: 'Send a custom message through the bot\n**Permission:** Admin Only',
+          name: '/say <message>',
+          value: 'Send a message through the bot\nPermission: Admin Only',
           inline: false
         },
         {
-          name: '🧹 /purge',
-          value: 'Clear all messages in the current channel and send confirmation\n**Permission:** Admin Only',
+          name: '/purge',
+          value: 'Clear all messages in the current channel\nPermission: Admin Only',
           inline: false
         },
         {
-          name: '📦 /stock',
-          value: 'View available Nitro products with interactive buttons\n**Permission:** Admin Only',
+          name: '/stock',
+          value: 'View available Nitro products\nPermission: Admin Only',
           inline: false
         },
         {
-          name: '📖 /help',
-          value: 'Show this help message\n**Permission:** Everyone',
+          name: '/wordcensor add <word>',
+          value: 'Add a word to censor (max 15)\nPermission: Admin Only',
+          inline: false
+        },
+        {
+          name: '/wordcensor remove <word>',
+          value: 'Remove a censored word\nPermission: Admin Only',
+          inline: false
+        },
+        {
+          name: '/wordcensor list',
+          value: 'Show all censored words\nPermission: Admin Only',
+          inline: false
+        },
+        {
+          name: '/help',
+          value: 'Show this help message\nPermission: Everyone',
           inline: false
         }
       )

@@ -9,10 +9,9 @@ module.exports = {
     .setDefaultMemberPermissions(0),
 
   async execute(interaction) {
-    // Check permissions
     if (!hasAdminPermission(interaction.member)) {
       return interaction.reply({
-        content: '❌ You do not have permission to use this command!',
+        content: 'You do not have permission to use this command.',
         ephemeral: true
       });
     }
@@ -20,7 +19,6 @@ module.exports = {
     try {
       const products = getProducts();
 
-      // Create buttons for each product only
       const buttons = products.map(product =>
         new ButtonBuilder()
           .setCustomId(`product_${product.id}`)
@@ -36,13 +34,13 @@ module.exports = {
       }
 
       await interaction.reply({
-        content: '🛍️ Select a product:',
+        content: 'Select a product:',
         components: rows
       });
     } catch (error) {
       console.error('Stock command error:', error);
       await interaction.reply({
-        content: '❌ An error occurred while fetching stock information!',
+        content: 'Error fetching stock information.',
         ephemeral: true
       });
     }

@@ -5,10 +5,8 @@ const config = require('../data/config.json');
 function hasAdminPermission(member) {
   if (!member) return false;
   
-  // Check if user is owner
   if (member.guild.ownerId === member.id) return true;
   
-  // Check if user has admin roles
   const adminRoles = config.adminRoles || ['Admin', 'Moderator'];
   return member.roles.cache.some(role => adminRoles.includes(role.name));
 }
@@ -28,7 +26,7 @@ function createPurgeEmbed(clearedCount, clearer) {
 
   return {
     color: 0x2f3136,
-    title: '🧹 Channel Purged',
+    title: 'Channel Purged',
     description: `This channel was purged by <@${clearer.id}>.`,
     fields: [
       {
@@ -52,21 +50,21 @@ function createPurgeEmbed(clearedCount, clearer) {
 function createProductEmbed(product) {
   return {
     color: 0x5865F2,
-    title: `📦 ${product.name}`,
+    title: `${product.name}`,
     description: product.description,
     fields: [
       {
-        name: '⏱️ Duration',
+        name: 'Duration',
         value: product.duration,
         inline: true
       },
       {
-        name: '💰 Price',
+        name: 'Price',
         value: `${product.currency}${product.price}`,
         inline: true
       },
       {
-        name: '📊 Stock Available',
+        name: 'Stock Available',
         value: `${product.stock} in stock`,
         inline: false
       }

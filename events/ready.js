@@ -4,10 +4,9 @@ module.exports = {
   name: Events.ClientReady,
   once: true,
   async execute(client) {
-    console.log(`✅ ${client.user.tag} is online!`);
-    console.log(`🤖 Bot is ready to serve ${client.guilds.cache.size} guild(s)`);
+    console.log(`Bot online: ${client.user.tag}`);
+    console.log(`Connected to: ${client.guilds.cache.size} guild(s)`);
     
-    // Set bot status
-    client.user.setActivity('Nitro Shop | /help', { type: 'WATCHING' });
+    client.user.setActivity('Shop Server', { type: 'WATCHING' });
   }
 };

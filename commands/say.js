@@ -8,32 +8,34 @@ module.exports = {
     .addStringOption(option =>
       option
         .setName('message')
-        .setDescription('The message to send')
+        .setDescription('The message to send (use \\n for line breaks)')
         .setRequired(true)
     )
     .setDefaultMemberPermissions(0),
 
   async execute(interaction) {
-    // Check permissions
     if (!hasAdminPermission(interaction.member)) {
       return interaction.reply({
-        content: '❌ You do not have permission to use this command!',
+        content: 'No permission.',
         ephemeral: true
       });
     }
 
-    const message = interaction.options.getString('message');
+    let message = interaction.options.getString('message');
+    
+    // Convert \n to actual line breaks
+    message = message.replace(/\\n/g, '\n');
 
     try {
       await interaction.channel.send(message);
       await interaction.reply({
-        content: '✅ Message sent successfully!',
+        content: 'Sent.',
         ephemeral: true
       });
     } catch (error) {
-      console.error('Say command error:', error);
+      console.error('Say error:', error);
       await interaction.reply({
-        content: '❌ An error occurred while sending the message!',
+        content: 'Error sending.',
         ephemeral: true
       });
     }
